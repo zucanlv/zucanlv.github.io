@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css">
+<title>Blog</title>
+<style>
+  #content { max-width: 760px; margin: 40px auto; }
+  .back-link { margin: 20px auto; max-width: 760px; }
+  pre code { white-space: pre-wrap; }
+  .md-container { line-height: 1.7; font-size: 16px; }
+  .md-container img { max-width: 100%; height: auto; }
+  .md-container table { border-collapse: collapse; }
+  .md-container table, .md-container th, .md-container td { border: 1px solid #ddd; padding: 6px; }
+  .error { color: #b00020; }
+  .loading { color: #666; }
+  .post-meta { color: #555; font-size: 14px; margin-bottom: 16px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div id="layout-content" style="margin-top:25px">
+  <div class="back-link"><a href="./index.html">← Back to Home</a></div>
+  <div id="content">
+    <h1 id="post-title">Loading…</h1>
+    <div id="post-meta" class="post-meta hidden"></div>
+    <div id="md" class="md-container loading">Loading markdown…</div>
+    <div id="error" class="error"></div>
+  </div>
+</div>
+
+<script src="./files/jquery-1.12.4.min.js"></script>
+<script>
+// Minimal Marked replacement: use a tiny Markdown renderer if CDN isn't allowed.
+// Since we are offline-only here, implement a simple subset renderer.
+function escapeHtml(unsafe) {
+  return unsafe
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function basicMarkdownToHtml(md) {
+  // Very simple parser supporting headings, code blocks, inline code, bold/italic, links, lists, paragraphs
+  // Code blocks ```
+  let html = md.replace(/```([\s\S]*?)```/g, function(_, code) {
+    return '<pre><code>' + escapeHtml(code) + '</code></pre>';
+  });
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Headings #..######
+  html = html.replace(/^######\s+(.*)$/gm, '<h6>$1</h6>')
+             .replace(/^#####\s+(.*)$/gm, '<h5>$1</h5>')
+             .replace(/^####\s+(.*)$/gm, '<h4>$1</h4>')
+             .replace(/^###\s+(.*)$/gm, '<h3>$1</h3>')
+             .replace(/^##\s+(.*)$/gm, '<h2>$1</h2>')
+             .replace(/^#\s+(.*)$/gm, '<h1>$1</h1>');
+  // Bold and italic
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+             .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+             .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+             .replace(/_([^_]+)_/g, '<em>$1</em>');
+  // Links [text](url)
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  // Unordered lists
+  html = html.replace(/(?:^|\n)([-*])\s+(.+)(?=\n|$)/g, function(_, bullet, item){
+    return '\n<ul>\n<li>' + item + '</li>\n</ul>';
+  });
+  // Paragraphs: split by double newlines
+  html = html.split(/\n{2,}/).map(function(block){
+    if (/^<h\d|^<pre|^<ul|^<ol|^<blockquote/.test(block)) return block;
+    if (block.trim() === '') return '';
+    return '<p>' + block.replace(/\n/g, '<br>') + '</p>';
+  }).join('\n');
+  return html;
+}
+
+function getQueryParam(name) {
+  var params = window.location.search.substring(1).split('&');
+  for (var i = 0; i < params.length; i++) {
+    var pair = params[i].split('=');
+    if (decodeURIComponent(pair[0]) === name) {
+      return decodeURIComponent(pair[1] || '');
+    }
+  }
+  return '';
+}
+
+(function init() {
+  var post = getQueryParam('post');
+  if (!post) {
+    document.getElementById('post-title').textContent = 'No post specified';
+    document.getElementById('md').classList.remove('loading');
+    document.getElementById('md').textContent = '';
+    return;
+  }
+  // sanitize: only allow [a-zA-Z0-9-_]
+  if (!/^[-a-zA-Z0-9_]+$/.test(post)) {
+    document.getElementById('error').textContent = 'Invalid post parameter.';
+    document.getElementById('md').classList.remove('loading');
+    return;
+  }
+  var url = './files/blogs/' + post + '.md';
+  $.ajax({
+    url: url,
+    dataType: 'text',
+    cache: false,
+    success: function(data) {
+      document.getElementById('post-title').textContent = post.replace(/[-_]/g, ' ');
+      var html = basicMarkdownToHtml(data);
+      var md = document.getElementById('md');
+      md.classList.remove('loading');
+      md.innerHTML = html;
+      document.getElementById('post-meta').classList.add('hidden');
+    },
+    error: function() {
+      document.getElementById('post-title').textContent = 'Not Found';
+      document.getElementById('md').classList.remove('loading');
+      document.getElementById('error').textContent = 'Could not load the requested post.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
+
+
