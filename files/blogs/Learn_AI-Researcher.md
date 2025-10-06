@@ -52,10 +52,9 @@
         3.  Mathematical Formalism Limitations：总是喜欢用标准的东西，而不是自己去根据特定领域去设计数学基础
         4.  Sequential Logic Limitations: llm内在的幻觉 + 在面对复杂问题时总是喜欢关注描述等等，反正就时没有novel的理论见解和认知上的突破
 
-6.   **Future Research Directions:** 
-
-    1.   **domain-specialized model optimization through targeted fine-tuning on research corpora to enhance field specific knowledge representation and reasoning patterns（大概就是说还是做细分领域，目前基模能力很难做到general?）** 
-    2.   **development of sophisticated agent frameworks that augment base model capabilities with structured workflows verification mechanisms, and specialized reasoning modules designed for scientific inquiry domains(继续完善workflow，增强相关的reasoning模块)** 
+6.  Future Research Directions:
+    1.   domain-specialized model optimization through targeted fine-tuning on research corpora to enhance field specific knowledge representation and reasoning patterns（大概就是说还是做细分领域，目前基模能力很难做到general?)
+    2.   development of sophisticated agent frameworks that augment base model capabilities with structured workflows verification mechanisms, and specialized reasoning modules designed for scientific inquiry domains(继续完善workflow，增强相关的reasoning模块)
 
 7.  Implementation Fidelity Issues in Multi-turn Code Generation
 
@@ -76,7 +75,7 @@
     1.  Advanced Memory Systems
     2.  Fundamental Model Improvements
 
-10.  Evaluation Frameworks for Automated Scientific Systems
+10. Evaluation Frameworks for Automated Scientific Systems
 
     1.  现在的reviewer agent还是不能很好地去把控论文的quality dimensions——including novelty, feasibility and potential impact
     2.  反而对论文风格、格式等比较看重

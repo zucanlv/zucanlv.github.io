@@ -49,6 +49,51 @@
 <!-- highlight.js for code syntax highlighting -->
 <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/common.min.js"></script>
 <script>
+// Lightweight fallback in case CDN scripts fail to load
+function _escapeHtml(unsafe) {
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+function _basicMarkdownToHtml(md) {
+  var html = md.replace(/```([\s\S]*?)```/g, function(_, code) {
+    return '<pre><code>' + _escapeHtml(code) + '</code></pre>';
+  });
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  html = html.replace(/^######\s+(.*)$/gm, '<h6>$1</h6>')
+             .replace(/^#####\s+(.*)$/gm, '<h5>$1</h5>')
+             .replace(/^####\s+(.*)$/gm, '<h4>$1</h4>')
+             .replace(/^###\s+(.*)$/gm, '<h3>$1</h3>')
+             .replace(/^##\s+(.*)$/gm, '<h2>$1</h2>')
+             .replace(/^#\s+(.*)$/gm, '<h1>$1</h1>');
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+             .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+             .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+             .replace(/_([^_]+)_/g, '<em>$1</em>');
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  // Very naive lists fallback
+  html = html.replace(/(?:^|\n)([-*])\s+(.+)(?=\n|$)/g, function(_, bullet, item){
+    return '\n<ul>\n<li>' + item + '</li>\n</ul>';
+  });
+  html = html.split(/\n{2,}/).map(function(block){
+    if (/^<h\d|^<pre|^<ul|^<ol|^<blockquote/.test(block)) return block;
+    if (block.trim() === '') return '';
+    return '<p>' + block.replace(/\n/g, '<br>') + '</p>';
+  }).join('\n');
+  return html;
+}
+function safeHighlight(str) {
+  try {
+    if (window.hljs && window.hljs.highlightAuto) {
+      var result = window.hljs.highlightAuto(str);
+      return '<pre><code class="hljs">' + result.value + '</code></pre>';
+    }
+  } catch (e) {}
+  return '<pre><code class="hljs">' + _escapeHtml(str) + '</code></pre>';
+}
 function getQueryParam(name) {
   var params = window.location.search.substring(1).split('&');
   for (var i = 0; i < params.length; i++) {
@@ -75,47 +120,62 @@ function getQueryParam(name) {
     return;
   }
   var url = './files/blogs/' + post + '.md';
-  // initialize markdown-it with plugins
-  var mdRenderer = window.markdownit({
-    html: true,
-    linkify: true,
-    typographer: true,
-    breaks: false,
-    highlight: function (str, lang) {
-      try {
-        var code = str;
-        // highlight.js auto-detect
-        var result = window.hljs.highlightAuto(str);
-        return '<pre><code class="hljs">' + result.value + '</code></pre>';
-      } catch (__) {}
-      return '<pre><code class="hljs">' + mdRenderer.utils.escapeHtml(str) + '</code></pre>';
+  // initialize markdown-it with plugins if available
+  var mdRenderer = null;
+  try {
+    if (window.markdownit) {
+      mdRenderer = window.markdownit({
+        html: true,
+        linkify: true,
+        typographer: true,
+        breaks: false,
+        highlight: function (str, lang) { return safeHighlight(str); }
+      });
+      if (window.markdownitTaskLists) mdRenderer = mdRenderer.use(window.markdownitTaskLists, { label: true, enabled: true });
+      if (window.markdownitFootnote) mdRenderer = mdRenderer.use(window.markdownitFootnote);
+      if (window.markdownitDeflist) mdRenderer = mdRenderer.use(window.markdownitDeflist);
+      if (window.markdownitSub) mdRenderer = mdRenderer.use(window.markdownitSub);
+      if (window.markdownitSup) mdRenderer = mdRenderer.use(window.markdownitSup);
+      if (window.markdownitEmoji) mdRenderer = mdRenderer.use(window.markdownitEmoji);
+      if (window.markdownitAnchor) {
+        try {
+          var anchorOpts = {};
+          if (window.markdownitAnchor.permalink && window.markdownitAnchor.permalink.headerLink) {
+            anchorOpts.permalink = window.markdownitAnchor.permalink.headerLink();
+          } else {
+            anchorOpts.permalink = true;
+          }
+          mdRenderer = mdRenderer.use(window.markdownitAnchor, anchorOpts);
+        } catch (e) { /* ignore anchor errors */ }
+      }
     }
-  })
-    .use(window.markdownitTaskLists, { label: true, enabled: true })
-    .use(window.markdownitFootnote)
-    .use(window.markdownitDeflist)
-    .use(window.markdownitSub)
-    .use(window.markdownitSup)
-    .use(window.markdownitEmoji)
-    .use(window.markdownitAnchor, { permalink: window.markdownitAnchor.permalink.headerLink() });
+  } catch (e) { mdRenderer = null; }
   $.ajax({
     url: url,
     dataType: 'text',
     cache: false,
     success: function(data) {
-      // If the first line is a markdown H1, use it as title
-      var firstLine = (data.split('\n')[0] || '').trim();
-      if (/^#\s+/.test(firstLine)) {
-        document.getElementById('post-title').textContent = firstLine.replace(/^#\s+/, '');
-      } else {
-        document.getElementById('post-title').textContent = post.replace(/[-_]/g, ' ');
+      try {
+        // If the first line is a markdown H1, use it as title
+        var firstLine = (data.split('\n')[0] || '').trim();
+        if (/^#\s+/.test(firstLine)) {
+          document.getElementById('post-title').textContent = firstLine.replace(/^#\s+/, '');
+        } else {
+          document.getElementById('post-title').textContent = post.replace(/[-_]/g, ' ');
+        }
+        var html = mdRenderer ? mdRenderer.render(data) : _basicMarkdownToHtml(data);
+      } catch (e) {
+        var html = _basicMarkdownToHtml(data);
       }
-      var html = mdRenderer.render(data);
       var md = document.getElementById('md');
       md.classList.remove('loading');
       md.innerHTML = html;
       // run syntax highlighting for any remaining blocks (defensive)
-      document.querySelectorAll('pre code').forEach(function(el){ window.hljs.highlightElement(el); });
+      try {
+        if (window.hljs && window.hljs.highlightElement) {
+          document.querySelectorAll('pre code').forEach(function(el){ window.hljs.highlightElement(el); });
+        }
+      } catch (e) {}
       document.getElementById('post-meta').classList.add('hidden');
     },
     error: function() {
