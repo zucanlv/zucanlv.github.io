@@ -84,13 +84,13 @@
         <span class="author"><a href="https://scholar.google.com/citations?user=QW0ad4sAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Defu Lian</a><sup>*</sup></span>
       </div>
       <p class="author-notes">† Equal contribution. &nbsp; * Corresponding author.</p>
-      <!-- Affiliations remain placeholders in the current manuscript. -->
+      <p class="author-notes">University of Science and Technology of China, Hefei, China</p>
       <div class="publication-links" aria-label="Project resources">
-        <button class="resource" type="button" disabled title="Paper release forthcoming"><span aria-hidden="true">📄</span> Paper</button>
-        <button class="resource" type="button" disabled title="Code release forthcoming"><span aria-hidden="true">💻</span> Code</button>
-        <button class="resource" type="button" disabled title="Dataset release forthcoming"><span aria-hidden="true">🤗</span> Data</button>
+        <a class="resource" href="https://github.com/zucanlv/SYNTRA/blob/main/paper/SYNTRA.pdf" target="_blank" rel="noopener"><span aria-hidden="true">📄</span> Paper (PDF)</a>
+        <a class="resource" href="https://github.com/zucanlv/SYNTRA" target="_blank" rel="noopener"><span aria-hidden="true">💻</span> Code</a>
+        <button class="resource" type="button" disabled title="Data archive release pending"><span aria-hidden="true">🤗</span> Data</button>
       </div>
-      <p class="release-note">Paper, code and data releases are forthcoming.</p>
+      <p class="release-note">Manuscript draft · 6 October 2026. Data archive release pending.</p>
     </div>
   </header>
   <main id="main">
@@ -145,7 +145,7 @@
           <p>For query synthesis, feedback redirected generation towards a user's financial information need. For relevance assessment, a known-positive example exposed an overly narrow rule: an answer explaining why a mortgage-payment plan may fail still helps resolve the user's question. Refinement incorporated that distinction into the shared annotation instruction.</p>
         </div>
         <figure class="figure">
-          <a class="figure-link" href="assets/fiqa-case.png" target="_blank" rel="noopener" aria-label="Open the FiQA self-improvement case study at full resolution"><img src="assets/fiqa-case.png" loading="lazy" width="2126" height="2008" alt="FiQA case study: trial-query feedback revises the query instruction to express a user's financial need. Few-shot feedback revises relevance criteria so an answer explaining why a plan fails is labelled positive. Retrieval nDCG@10 rises from 28.873 to 35.529."></a>
+          <a class="figure-link" href="assets/fiqa-case.png" target="_blank" rel="noopener" aria-label="Open the FiQA self-improvement case study at full resolution"><img src="assets/fiqa-case.png" loading="lazy" width="2126" height="1952" alt="FiQA case study: trial-query feedback revises the query instruction to express a user's financial need. Few-shot feedback revises relevance criteria so an answer explaining why a plan fails is labelled positive. Retrieval nDCG@10 rises from 28.873 to 35.529."></a>
           <figcaption><strong>Few-shot-guided self-improvement on FiQA.</strong> Query examples are verbatim outputs from separate production runs with different refinement-round instructions; attribute plans were not held fixed. The relevance panel summarizes a recorded calibration episode. The retrieval gain reflects joint refinement of query and relevance-annotation instructions.</figcaption>
         </figure>
       </div>
@@ -160,7 +160,7 @@
           <p>These comparisons evaluate the complete framework. The separate six-task ablation directly assesses the contribution of self-improvement.</p>
         </div>
         <figure class="figure">
-          <a class="figure-link" href="assets/results-overview.png" target="_blank" rel="noopener" aria-label="Open the cross-task, self-improvement and supervision-quality results at full resolution"><img src="assets/results-overview.png" loading="lazy" width="2126" height="1777" alt="Results across 24 datasets and 15 domains, a six-task comparison of initial instructions, automatic self-improvement and human calibration, matched query-source comparisons, and agreement with seven human annotators."></a>
+          <a class="figure-link" href="assets/results-overview.png" target="_blank" rel="noopener" aria-label="Open the cross-task, self-improvement and supervision-quality results at full resolution"><img src="assets/results-overview.png" loading="lazy" width="2126" height="1777" alt="Results across 24 datasets and 15 domains, a six-task comparison of initial instructions, automatic self-improvement and human calibration, task-specific query-source comparisons, and agreement with seven human annotators."></a>
           <figcaption><strong>Cross-task applicability, self-improvement and supervision quality.</strong> Panels show coverage and relative retrieval gains, the six-task self-improvement ablation, query-source comparisons, and human-reference label agreement. Numeric cross-task labels are percentage gains; radial extensions use a nonlinear scale. nDCG@10 scores use a 0–100 scale.</figcaption>
         </figure>
         <div class="prose subsection">
