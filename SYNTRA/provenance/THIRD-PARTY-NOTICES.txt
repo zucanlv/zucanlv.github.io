@@ -1,0 +1,15 @@
+Third-party asset notices
+
+Inter variable font
+Source: https://rsms.me/inter/
+Copyright (c) 2016 The Inter Project Authors.
+Licensed under the SIL Open Font License 1.1. See INTER-LICENSE.txt.
+
+SYNTRA figure illustrations
+The figures are existing SYNTRA manuscript artwork. Robot illustrations are
+project-generated adaptations of the Lucide Bot character; the Lucide source
+and ISC copyright/permission notice are retained in LUCIDE-LICENSE.
+Source: https://github.com/lucide-icons/lucide/blob/main/icons/bot.svg
+
+No third-party paper figure or mascot is directly reused. Research-paper
+figures served as style references only.

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SYNTRA turns a few examples into reusable, task-adapted instructions for retrieval-data synthesis through self-improvement.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23142235'/%3E%3Cpath d='M23 9H12a4 4 0 000 8h8a3 3 0 010 6H9' fill='none' stroke='%2366e0c2' stroke-width='4'/%3E%3C/svg%3E">
+  <title>SYNTRA: Self-improving data synthesis scales embedding models across domains and tasks</title>
+  <style>
+
+    @font-face { font-family: Inter; src: url("assets/InterVariable.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: #fff; color: #363636; font: 1.0625rem/1.7 Inter, Helvetica, Arial, sans-serif; }
+    a { color: #3273dc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #3273dc; outline-offset: 4px; }
+    .wrap { width: min(960px, calc(100% - 48px)); margin: 0 auto; }
+    .prose { max-width: 900px; margin: 0 auto; }
+    .skip { position: absolute; left: 12px; top: -80px; padding: 8px 14px; background: white; z-index: 2; }
+    .skip:focus { top: 12px; }
+    .publication-header { padding: 48px 0 30px; text-align: center; }
+    h1 { margin: 0 auto 26px; max-width: 960px; font-size: 3rem; font-weight: 700; line-height: 1.125; letter-spacing: -.035em; text-wrap: balance; }
+    .project-name { white-space: nowrap; }
+    .publication-authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 1.25rem; line-height: 1.5; }
+    .author { white-space: nowrap; }
+    .author sup { font-size: .65em; line-height: 0; vertical-align: super; }
+    .author-notes { margin: 9px 0 0; font-size: .875rem; color: #767676; }
+    .publication-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .resource { display: inline-flex; align-items: center; gap: 7px; padding: 9px 19px; border: 0; border-radius: 999px; background: #363636; color: white; font: 500 1rem/1.45 Inter, Helvetica, Arial, sans-serif; }
+    .resource:disabled { cursor: default; opacity: 1; }
+    .release-note { margin: 13px 0 0; font-size: .875rem; color: #767676; }
+    section { padding: 38px 0; }
+    h2 { margin: 0 0 24px; text-align: center; font-size: 2rem; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
+    h3 { margin: 28px 0 12px; font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -.012em; }
+    p { margin: 0 0 18px; }
+    .prose p { text-align: justify; }
+    p:last-child { margin-bottom: 0; }
+    .abstract { background: #f5f5f5; padding: 38px 0 42px; }
+    .teaser { padding-top: 16px; padding-bottom: 34px; }
+    .teaser .figure { margin-top: 0; }
+    .teaser-summary { max-width: 900px; margin: 22px auto 0; font-size: 1.125rem; line-height: 1.65; text-align: center; }
+    .figure { margin: 28px auto 0; }
+    .figure-link { display: block; background: white; }
+    .figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin: 16px auto 0; max-width: 900px; font-size: .9375rem; line-height: 1.65; color: #555; text-align: left; }
+    .zoom { display: block; margin-top: 5px; font-size: .875rem; color: #777; }
+    .subsection { margin-top: 32px; }
+    .table-wrap { overflow-x: auto; margin: 20px 0 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+    caption { margin-bottom: 10px; text-align: left; color: #555; font-size: .9375rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #ddd; }
+    th { font-weight: 600; }
+    td:last-child { font-weight: 600; }
+    .notes { font-size: .9375rem; color: #555; }
+    footer { margin-top: 16px; padding: 28px 24px; background: #f5f5f5; text-align: center; font-size: .875rem; color: #777; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    @media (max-width: 768px) {
+      .wrap { width: calc(100% - 36px); }
+      .publication-header { padding-top: 36px; padding-bottom: 24px; }
+      h1 { font-size: 2.25rem; line-height: 1.18; letter-spacing: -.025em; }
+      h2 { font-size: 1.75rem; }
+      body { font-size: 1rem; }
+      section { padding-block: 30px; }
+      .abstract { padding-block: 30px; }
+      .prose p { text-align: left; }
+      .teaser-summary { font-size: 1.0625rem; text-align: left; }
+      .resource { padding: 8px 16px; }
+      figcaption { font-size: .875rem; }
+    }
+    @media (max-width: 480px) { h1 { font-size: 2.1rem; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="publication-header">
+    <div class="wrap">
+      <h1><span class="project-name">SYNTRA</span>: Self-improving data synthesis scales embedding models across domains and tasks</h1>
+      <div class="publication-authors" aria-label="Authors">
+        <span class="author"><a href="https://zucanlv.github.io/" target="_blank" rel="noopener">Zucan Lyu</a><sup>†</sup></span>
+        <span class="author"><a href="https://github.com/lnxtree" target="_blank" rel="noopener">Rui Tang</a><sup>†</sup></span>
+        <span class="author"><a href="https://scholar.google.com/citations?user=dN4QjlsAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Jianlyu Chen</a><sup>†</sup></span>
+        <span class="author"><a href="https://scholar.google.com/citations?user=QW0ad4sAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Defu Lian</a><sup>*</sup></span>
+      </div>
+      <p class="author-notes">† Equal contribution. &nbsp; * Corresponding author.</p>
+      <!-- Affiliations remain placeholders in the current manuscript. -->
+      <div class="publication-links" aria-label="Project resources">
+        <button class="resource" type="button" disabled title="Paper release forthcoming"><span aria-hidden="true">📄</span> Paper</button>
+        <button class="resource" type="button" disabled title="Code release forthcoming"><span aria-hidden="true">💻</span> Code</button>
+        <button class="resource" type="button" disabled title="Dataset release forthcoming"><span aria-hidden="true">🤗</span> Data</button>
+      </div>
+      <p class="release-note">Paper, code and data releases are forthcoming.</p>
+    </div>
+  </header>
+  <main id="main">
+    <section id="overview" class="teaser">
+      <div class="wrap">
+        <figure class="figure">
+          <a class="figure-link" href="assets/motivation.png" target="_blank" rel="noopener" aria-label="Open the task-specific retrieval figure at full resolution"><img src="assets/motivation.png" width="1418" height="1327" alt="Coding and research agents retrieve information from distinct corpora. Different objectives change relevance even within one domain. Few-shot-guided self-improvement adapts SYNTRA to construct task-specific training records."></a>
+          <figcaption><strong>Task-specific supervision across domains and information needs.</strong> Few-shot guidance adapts a shared synthesis workflow. Examples are schematic and abbreviated.<span class="zoom">Select any figure to open it at full resolution.</span></figcaption>
+        </figure>
+        <p class="teaser-summary"><strong>SYNTRA</strong> adapts a shared retrieval-data synthesis workflow through few-shot-guided self-improvement, turning an unlabelled corpus and a few query–positive-document examples into task-specific training data.</p>
+      </div>
+    </section>
+
+    <section id="abstract" class="abstract">
+      <div class="wrap"><h2>Abstract</h2><div class="prose"><p>Adapting embedding models to new domains and retrieval tasks requires training data that reflect task-specific information needs and relevance criteria. Constructing such data often depends on human design. Here we introduce SYNTRA, a self-improving agentic framework for retrieval data synthesis across domains and tasks. Given an unlabelled corpus and a few examples of relevant query–document pairs, SYNTRA infers task requirements and uses feedback on trial outputs to refine shared instructions for large-scale synthesis. Automatic refinement improves downstream retrieval across six tasks, outperforming human calibration on four. Evaluations across 24 retrieval datasets spanning 15 domains demonstrate the effectiveness of the generated training data. These data also benefit strong embedding models with and without existing task-specific supervision. On MS MARCO, retrieval performance continues to improve over a 32-fold data expansion. SYNTRA offers a reusable approach to adapting retrieval data synthesis with minimal human intervention.</p></div></div>
+    </section>
+
+    <section id="framework">
+      <div class="wrap">
+        <h2>Method</h2>
+        <div class="prose">
+          <h3>Task preparation and test-mode adaptation</h3>
+          <p>Corpus preprocessing selects diverse source documents and builds a full-corpus retrieval index. Few-shot examples guide a task definition specifying the query type, document type and relevance criteria. Small-sample generate–evaluate–refine loops then establish task-adapted guidance for identifier and attribute construction, query synthesis and relevance-label synthesis.</p>
+          <p>Each loop ends when verification passes or its iteration limit is reached. All loops finish before production, and the final shared instructions remain fixed throughout production. In the experiments, human involvement included reviewing task definitions and occasionally adjusting the document-selection threshold.</p>
+        </div>
+        <figure class="figure">
+          <a class="figure-link" href="assets/preparation-adaptation.png" target="_blank" rel="noopener" aria-label="Open the task preparation and adaptation workflow at full resolution"><img src="assets/preparation-adaptation.png" loading="lazy" width="2126" height="1582" alt="An unlabelled corpus and few-shot query-positive pairs establish a retrieval task. Three small-sample generate-evaluate-refine loops produce shared instructions for identifiers and attributes, queries, and relevance labels."></a>
+          <figcaption><strong>Task preparation and adaptation.</strong> Few-shot examples establish task requirements; optional user review is recommended. Test-mode feedback revises reusable synthesis guidance before production begins.</figcaption>
+        </figure>
+        <div class="prose subsection">
+          <h3>Production-scale synthesis</h3>
+          <p>For each selected document, SYNTRA extracts document-grounded identifiers and constructs query attributes. Plans combine an identifier with attribute options, and query synthesis expresses each planned information need. Candidate documents are retrieved from the full corpus and assessed against task-specific relevance criteria. The resulting query, positive and negative records support embedding-model training after synthesis.</p>
+        </div>
+        <figure class="figure">
+          <a class="figure-link" href="assets/production.png" target="_blank" rel="noopener" aria-label="Open the production synthesis workflow at full resolution"><img src="assets/production.png" loading="lazy" width="2126" height="2181" alt="Three production modules reuse fixed task-adapted instructions: semantic identifier extraction and attribute construction, query planning and writing, and candidate retrieval followed by relevance annotation."></a>
+          <figcaption><strong>Production-scale synthesis.</strong> The shared instructions remain fixed while document-specific plans, queries, candidates and labels change. Content shown in the workflow is illustrative.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="self-improvement">
+      <div class="wrap">
+        <h2>Self-improvement</h2>
+        <div class="prose">
+          <p>Few-shot examples convey the intended information need and relevance criteria. In test mode, SYNTRA generates small trial samples, evaluates their alignment with the task and revises the shared instructions using diagnostic feedback. The revisions guide later synthesis across documents.</p>
+          <p>Automatic self-improvement increased downstream retrieval performance on <strong>all six tested tasks</strong>. On NFCorpus and FiQA, data generated with the initial instructions yielded scores below the MS MARCO-trained baseline; data generated with refined instructions exceeded it.</p>
+        </div>
+        <div class="prose">
+          <p>nDCG@10 increased from <strong>24.828 to 36.007</strong> on NFCorpus and from <strong>28.873 to 35.529</strong> on FiQA after self-improvement.</p>
+          <p>Automatic refinement also yielded higher scores than human calibration on <strong>four of six tasks</strong>. Text2SQL was close (62.240 versus 62.449), while human calibration remained stronger on TheoremQA (theorems), at 26.681 versus 22.199.</p>
+          <h3>FiQA case study</h3>
+          <p>For query synthesis, feedback redirected generation towards a user's financial information need. For relevance assessment, a known-positive example exposed an overly narrow rule: an answer explaining why a mortgage-payment plan may fail still helps resolve the user's question. Refinement incorporated that distinction into the shared annotation instruction.</p>
+        </div>
+        <figure class="figure">
+          <a class="figure-link" href="assets/fiqa-case.png" target="_blank" rel="noopener" aria-label="Open the FiQA self-improvement case study at full resolution"><img src="assets/fiqa-case.png" loading="lazy" width="2126" height="2008" alt="FiQA case study: trial-query feedback revises the query instruction to express a user's financial need. Few-shot feedback revises relevance criteria so an answer explaining why a plan fails is labelled positive. Retrieval nDCG@10 rises from 28.873 to 35.529."></a>
+          <figcaption><strong>Few-shot-guided self-improvement on FiQA.</strong> Query examples are verbatim outputs from separate production runs with different refinement-round instructions; attribute plans were not held fixed. The relevance panel summarizes a recorded calibration episode. The retrieval gain reflects joint refinement of query and relevance-annotation instructions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <h2>Results</h2>
+        <div class="prose">
+          <h3>One workflow across 24 datasets and 15 domains</h3>
+          <p>Training on SYNTRA-generated data improved retrieval in <strong>all 23 task-specific comparisons</strong> against a common MS MARCO-trained baseline. The embedding backbone and adaptation protocol were held fixed, with data generated and a Qwen3-0.6B backbone adapted separately for each task. MS MARCO is included among the 24 datasets as the common training corpus, without a task-adaptation gain.</p>
+          <p>These comparisons evaluate the complete framework. The separate six-task ablation directly assesses the contribution of self-improvement.</p>
+        </div>
+        <figure class="figure">
+          <a class="figure-link" href="assets/results-overview.png" target="_blank" rel="noopener" aria-label="Open the cross-task, self-improvement and supervision-quality results at full resolution"><img src="assets/results-overview.png" loading="lazy" width="2126" height="1777" alt="Results across 24 datasets and 15 domains, a six-task comparison of initial instructions, automatic self-improvement and human calibration, matched query-source comparisons, and agreement with seven human annotators."></a>
+          <figcaption><strong>Cross-task applicability, self-improvement and supervision quality.</strong> Panels show coverage and relative retrieval gains, the six-task self-improvement ablation, query-source comparisons, and human-reference label agreement. Numeric cross-task labels are percentage gains; radial extensions use a nonlinear scale. nDCG@10 scores use a 0–100 scale.</figcaption>
+        </figure>
+        <div class="prose subsection">
+          <h3>Synthetic queries provide effective training supervision</h3>
+          <p>In a matched MS MARCO experiment with 10,000 training examples per condition, SYNTRA-generated queries exceeded original Bing search-log queries on both evaluation suites. Document source, relevance annotation, negative mining and the training protocol were held fixed.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Mean nDCG@10 under matched training conditions</caption>
+              <thead><tr><th scope="col">Evaluation suite</th><th scope="col">Original queries</th><th scope="col">SYNTRA queries</th></tr></thead>
+              <tbody><tr><th scope="row">BEIR</th><td>42.18</td><td>42.87</td></tr><tr><th scope="row">NanoBEIR</th><td>54.53</td><td>55.51</td></tr></tbody>
+            </table>
+          </div>
+          <h3>Generated labels agree with human relevance judgements</h3>
+          <p>Qwen3-30B-A3B labels were compared with reference labels derived from seven independent annotators. The evaluation covered 150 query–document pairs, with 50 each from MS MARCO, Text2SQL and TheoremQA (theorems).</p>
+          <p>Binary relevance agreement was <strong>91.3%</strong> (Cohen's κ = 0.719), and three-class agreement was <strong>68.7%</strong> (κ = 0.510). Pooled exact-category precision among LLM-labelled positives and hard negatives was <strong>82.8%</strong>.</p>
+          <p class="notes">Most three-class disagreements concerned hard versus easy negatives. Pooled precision was 72/87 exact matches among pairs the LLM labelled positive or hard negative. Four three-class voting ties were assigned hard-negative reference labels.</p>
+          <h3>Gains extend to strong pretrained embedding models</h3>
+          <p>BGE-M3 and Qwen3-Embedding-8B both improved on all three evaluated tasks without existing task-specific labelled training sets. Both also improved on all three tasks where SYNTRA-generated data augmented existing labelled sets, compared with fine-tuning on those sets alone.</p>
+          <h3>More synthetic data continue to improve retrieval</h3>
+          <p>On MS MARCO, nDCG@10 rose from <strong>30.88 to 33.20</strong> as training data increased from 10,000 to 320,000 records, a <strong>32-fold expansion</strong>. Performance improved at each of six evaluated scales with a fixed Qwen3-8B training recipe. Each scale was evaluated in one training run.</p>
+        </div>
+        <figure class="figure">
+          <a class="figure-link" href="assets/results-analysis.png" target="_blank" rel="noopener" aria-label="Open the model adaptation, component ablation and scaling results at full resolution"><img src="assets/results-analysis.png" loading="lazy" width="2126" height="1773" alt="BGE-M3 and Qwen3-Embedding-8B adaptation with and without existing labelled data, NanoBEIR component ablations, task-specific training-source comparisons, MS MARCO data scaling, and multiple queries per document."></a>
+          <figcaption><strong>Model adaptation, synthesis components and scaling.</strong> The two adaptation settings use their corresponding pretrained or labelled-data-only baselines. Component ablations are averaged over 13 NanoBEIR tasks. Data scaling is evaluated on MS MARCO; query-count comparisons are evaluated on CodeTrans-DL and MedicalQA.</figcaption>
+        </figure>
+        <div class="prose subsection">
+          <h3>Task-adapted instructions and synthesis components matter</h3>
+          <p>Mean NanoBEIR nDCG@10 was <strong>54.64</strong> for the complete workflow. Removing the task-adapted query instruction reduced it to 52.56; removing identifier–attribute planning reduced it to 53.96; replacing relevance annotation with hard-negative mining reduced it to 52.80. Generating one, two and four queries per document also improved performance on CodeTrans-DL and MedicalQA.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="discussion">
+      <div class="wrap">
+        <h2>Discussion</h2>
+        <div class="prose">
+          <p>Few-shot-guided self-improvement lets the synthesis system take on part of the task-specific design work needed to adapt retrieval models. The experiments support this approach within the evaluated retrieval settings, while retaining human review at task setup. Small-scale calibration establishes instructions that can be reused in large-scale production with a locally deployed model.</p>
+          <p>The evidence also identifies useful boundaries: negative difficulty is harder to label consistently than binary relevance; data scaling was tested on MS MARCO; and generating more queries changes both supervision quantity and query variation.</p>
+          <h3>Future directions</h3>
+          <p>Self-improvement could extend to training-data synthesis for other LLM capabilities, with feedback combining correctness checks and task-specific assessments. Model evaluation, task outcomes and user interactions could also reveal emerging training needs. These are research directions beyond the capabilities evaluated here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>SYNTRA · Project page</span><a href="#top">Back to top</a></div></footer>
+</body>
+</html>
