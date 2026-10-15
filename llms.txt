@@ -1,0 +1,30 @@
+# Zucan Lyu — research projects
+
+> Personal site of Zucan Lyu. The main project described here is SYNTRA, a self-improving data synthesis framework for adapting embedding models to new retrieval domains and tasks.
+
+## SYNTRA
+
+SYNTRA: "Self-improving data synthesis enables scalable adaptation of embedding models" by Zucan Lyu, Rui Tang, Jianlyu Chen, Peisheng Jin and Defu Lian (arXiv:2610.14730, 2026).
+
+SYNTRA generates synthetic training data for embedding models (text embedding models, dense retrievers). Inputs: an unlabelled corpus and a few example query–positive-document pairs. It infers the retrieval task definition from the examples, refines its own data-synthesis instructions (query generation and LLM relevance labelling) from feedback on small trial runs, then reuses the refined instructions to produce (query, positive, hard/easy negative) training records at scale. Topics: data synthesis, synthetic training data, embedding model fine-tuning, domain adaptation, self-improvement, LLM agents, information retrieval, RAG.
+
+Key results reported in the paper:
+- Same workflow improved retrieval over an MS MARCO-trained baseline in all 23 task-specific comparisons across 24 datasets and 15 domains.
+- Self-improvement improved training value on all 6 tested tasks (e.g. NFCorpus nDCG@10 24.83 to 36.01) and beat human calibration on 4 of 6.
+- Synthetic queries beat original human queries under matched training on MS MARCO documents (BEIR 42.87 vs 42.18; NanoBEIR 55.51 vs 54.53).
+- LLM relevance labels: 91.3% binary agreement with 7-annotator human reference labels.
+- Improved BGE-M3 and Qwen3-Embedding-8B, with and without existing labelled data.
+- MS MARCO nDCG@10 rose from 30.88 to 33.20 as synthetic data grew from 10k to 320k examples.
+
+- [Project page](https://zucanlv.github.io/SYNTRA/): overview, figures, key results, FAQ, BibTeX
+- [Paper on arXiv](https://arxiv.org/abs/2610.14730): full text and Supplementary Information
+- [Code (MIT)](https://github.com/zucanlv/SYNTRA): synthesis pipeline, training and evaluation scripts
+- [Data](https://huggingface.co/datasets/ZucanLyu/SYNTRA): retrieval-training data exports
+
+Citation:
+@misc{lyu2026syntra, title={Self-improving data synthesis enables scalable adaptation of embedding models}, author={Lyu, Zucan and Tang, Rui and Chen, Jianlyu and Jin, Peisheng and Lian, Defu}, year={2026}, eprint={2610.14730}, archivePrefix={arXiv}, primaryClass={cs.IR}, doi={10.48550/arXiv.2610.14730}}
+
+## Other
+
+- [Homepage](https://zucanlv.github.io/): publications and projects
+- [VisionValueBench](https://zucanlv.github.io/VisionValueBench/): measuring value leakage in multilingual text-to-image generation
