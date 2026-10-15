@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SYNTRA turns a few examples into reusable, task-adapted instructions for retrieval-data synthesis through self-improvement.">
   <meta name="theme-color" content="#ffffff">
-  <title>Self-improving data synthesis can scale embedding models across domains and tasks (SYNTRA)</title>
+  <title>Self-improving data synthesis enables scalable adaptation of embedding models (SYNTRA)</title>
   <style>
 
     @font-face { font-family: Inter; src: url("assets/InterVariable.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
@@ -76,25 +76,25 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="publication-header">
     <div class="wrap">
-      <h1>Self-improving data synthesis can scale embedding models across domains and tasks</h1>
+      <h1>Self-improving data synthesis enables scalable adaptation of embedding models</h1>
       <p class="publication-alias">(SYNTRA)</p>
       <div class="publication-authors" aria-label="Authors">
         <span class="author"><a href="https://zucanlv.github.io/" target="_blank" rel="noopener">Zucan Lyu</a><sup>†</sup></span>
         <span class="author">Rui Tang<sup>†</sup></span>
         <span class="author"><a href="https://scholar.google.com/citations?user=dN4QjlsAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Jianlyu Chen</a><sup>†</sup></span>
         <span class="author">Peisheng Jin</span>
-        <span class="author"><a href="https://scholar.google.com/citations?user=k2SF4M0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Zheng Liu</a></span>
         <span class="author"><a href="https://scholar.google.com/citations?user=QW0ad4sAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Defu Lian</a><sup>*</sup></span>
       </div>
       <p class="author-notes">† Equal contribution. &nbsp; * Corresponding author.</p>
       <p class="author-notes">University of Science and Technology of China, Hefei, China</p>
       <p class="author-notes">State Key Laboratory of Cognitive Intelligence, Hefei, China</p>
       <div class="publication-links" aria-label="Project resources">
-        <a class="resource" href="https://github.com/zucanlv/SYNTRA/blob/main/paper/SYNTRA.pdf" target="_blank" rel="noopener"><span aria-hidden="true">📄</span> Paper (PDF)</a>
+        <a class="resource" href="https://arxiv.org/abs/2610.14730" target="_blank" rel="noopener"><span aria-hidden="true">📄</span> Paper (arXiv)</a>
+        <a class="resource" href="https://arxiv.org/pdf/2610.14730" target="_blank" rel="noopener"><span aria-hidden="true">📑</span> PDF</a>
         <a class="resource" href="https://github.com/zucanlv/SYNTRA" target="_blank" rel="noopener"><span aria-hidden="true">💻</span> Code</a>
         <a class="resource" href="https://huggingface.co/datasets/ZucanLyu/SYNTRA" target="_blank" rel="noopener"><span aria-hidden="true">🤗</span> Data</a>
       </div>
-      <p class="release-note">Manuscript draft · 10 October 2026.</p>
+      <p class="release-note">arXiv:2610.14730 · October 2026.</p>
     </div>
   </header>
   <main id="main">
@@ -109,7 +109,7 @@
     </section>
 
     <section id="abstract" class="abstract">
-      <div class="wrap"><h2>Abstract</h2><div class="prose"><p>Adapting embedding models to new domains and retrieval tasks requires training data that reflect task-specific information needs and relevance criteria. Constructing such data often depends on human design. Here we introduce SYNTRA, a self-improving agentic framework for retrieval data synthesis across domains and tasks. Given an unlabelled corpus and a few examples of relevant query–document pairs, SYNTRA infers task requirements and uses feedback on trial outputs to refine shared instructions for large-scale synthesis. Automatic refinement improves downstream retrieval across six tasks, outperforming human calibration on four. Evaluations across 24 retrieval datasets spanning 15 domains demonstrate the effectiveness of the generated training data. These data also benefit strong embedding models with and without existing task-specific supervision. On MS MARCO, retrieval performance continues to improve over a 32-fold data expansion. SYNTRA offers a reusable approach to adapting retrieval data synthesis with minimal human intervention.</p></div></div>
+      <div class="wrap"><h2>Abstract</h2><div class="prose"><p>AI agents require specialised retrieval across domains and tasks, but adapting embedding models is constrained by costly manual training-data design. Here we introduce SYNTRA, a self-improving agentic framework that turns a few retrieval examples into reusable synthesis instructions. Given an unlabelled corpus and a few relevant query–document pairs, SYNTRA infers implicit information needs and relevance criteria, then uses feedback on trial outputs to refine instructions for query generation and relevance assessment. Experiments across 24 datasets spanning 15 domains demonstrate that the same synthesis workflow produces effective training data, benefiting even strong embedding models with and without existing labelled training sets. Self-improvement strengthens this supervision on all six evaluated tasks, yielding better retrieval than human calibration on four. The training value persists at larger scales: on MS MARCO, retrieval gains continue across a 32-fold range of synthetic training-data sizes. SYNTRA thus enables scalable embedding-model adaptation with minimal human intervention.</p></div></div>
     </section>
 
     <section id="framework">
@@ -205,6 +205,23 @@
           <p>The evidence also identifies useful boundaries: negative difficulty is harder to label consistently than binary relevance; data scaling was tested on MS MARCO; and generating more queries changes both supervision quantity and query variation.</p>
           <h3>Future directions</h3>
           <p>Self-improvement could extend to training-data synthesis for other LLM capabilities, with feedback combining correctness checks and task-specific assessments. Model evaluation, task outcomes and user interactions could also reveal emerging training needs. These are research directions beyond the capabilities evaluated here.</p>
+        </div>
+      </div>
+    </section>
+    <section id="citation">
+      <div class="wrap">
+        <h2>Citation</h2>
+        <div class="prose">
+          <pre style="background:#f5f5f5;padding:16px;overflow-x:auto;font-size:0.85em;line-height:1.45;"><code>@misc{lyu2026syntra,
+  title         = {Self-improving data synthesis enables scalable adaptation of embedding models},
+  author        = {Lyu, Zucan and Tang, Rui and Chen, Jianlyu and Jin, Peisheng and Lian, Defu},
+  year          = {2026},
+  eprint        = {2610.14730},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.IR},
+  doi           = {10.48550/arXiv.2610.14730},
+  url           = {https://arxiv.org/abs/2610.14730}
+}</code></pre>
         </div>
       </div>
     </section>
