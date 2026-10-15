@@ -3,9 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SYNTRA turns a few examples into reusable, task-adapted instructions for retrieval-data synthesis through self-improvement.">
+  <meta name="description" content="SYNTRA is a self-improving data synthesis framework that generates synthetic training data to fine-tune embedding models for new retrieval domains and tasks.">
+  <meta name="keywords" content="data synthesis, synthetic data, synthetic training data, training data synthesis, retrieval data synthesis, LLM-generated training data, embedding model, embedding models, text embedding model, embedding model fine-tuning, embedding model adaptation, domain adaptation, self-improvement, self-improving agent, agentic data synthesis, LLM agents, dense retrieval, information retrieval, retrieval for AI agents, RAG, query generation, relevance labeling, LLM relevance judgments, hard negatives, few-shot, BEIR, MS MARCO">
+  <link rel="canonical" href="https://zucanlv.github.io/SYNTRA/">
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="Self-improving data synthesis enables scalable adaptation of embedding models">
+  <meta name="citation_author" content="Zucan Lyu">
+  <meta name="citation_author" content="Rui Tang">
+  <meta name="citation_author" content="Jianlyu Chen">
+  <meta name="citation_author" content="Peisheng Jin">
+  <meta name="citation_author" content="Defu Lian">
+  <meta name="citation_publication_date" content="2026/10/10">
+  <meta name="citation_arxiv_id" content="2610.14730">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.14730">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2610.14730">
+  <!-- Link previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SYNTRA">
+  <meta property="og:title" content="SYNTRA: Self-improving data synthesis enables scalable adaptation of embedding models">
+  <meta property="og:description" content="SYNTRA is a self-improving data synthesis framework that generates synthetic training data to fine-tune embedding models for new retrieval domains and tasks.">
+  <meta property="og:url" content="https://zucanlv.github.io/SYNTRA/">
+  <meta property="og:image" content="https://zucanlv.github.io/SYNTRA/assets/motivation.png">
+  <meta property="og:image:alt" content="SYNTRA adapts a shared data synthesis workflow to task-specific retrieval needs through few-shot-guided self-improvement.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SYNTRA: Self-improving data synthesis enables scalable adaptation of embedding models">
+  <meta name="twitter:description" content="SYNTRA is a self-improving data synthesis framework that generates synthetic training data to fine-tune embedding models for new retrieval domains and tasks.">
+  <meta name="twitter:image" content="https://zucanlv.github.io/SYNTRA/assets/motivation.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Self-improving data synthesis enables scalable adaptation of embedding models",
+  "name": "Self-improving data synthesis enables scalable adaptation of embedding models",
+  "alternateName": "SYNTRA",
+  "description": "SYNTRA is a self-improving data synthesis framework that generates synthetic training data to fine-tune embedding models for new retrieval domains and tasks.",
+  "url": "https://zucanlv.github.io/SYNTRA/",
+  "sameAs": [
+    "https://arxiv.org/abs/2610.14730"
+  ],
+  "identifier": "arXiv:2610.14730",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Zucan Lyu"
+    },
+    {
+      "@type": "Person",
+      "name": "Rui Tang"
+    },
+    {
+      "@type": "Person",
+      "name": "Jianlyu Chen"
+    },
+    {
+      "@type": "Person",
+      "name": "Peisheng Jin"
+    },
+    {
+      "@type": "Person",
+      "name": "Defu Lian"
+    }
+  ],
+  "datePublished": "2026-10-10",
+  "inLanguage": "en",
+  "image": "https://zucanlv.github.io/SYNTRA/assets/motivation.png",
+  "keywords": "data synthesis, synthetic data, synthetic training data, training data synthesis, retrieval data synthesis, LLM-generated training data, embedding model, embedding models, text embedding model, embedding model fine-tuning, embedding model adaptation, domain adaptation, self-improvement, self-improving agent, agentic data synthesis, LLM agents, dense retrieval, information retrieval, retrieval for AI agents, RAG, query generation, relevance labeling, LLM relevance judgments, hard negatives, few-shot, BEIR, MS MARCO",
+  "isAccessibleForFree": true,
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://arxiv.org/pdf/2610.14730",
+    "encodingFormat": "application/pdf"
+  },
+  "isBasedOn": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "SYNTRA code",
+      "codeRepository": "https://github.com/zucanlv/SYNTRA",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SYNTRA data archive",
+      "url": "https://huggingface.co/datasets/ZucanLyu/SYNTRA"
+    }
+  ]
+}
+  </script>
   <meta name="theme-color" content="#ffffff">
-  <title>Self-improving data synthesis enables scalable adaptation of embedding models (SYNTRA)</title>
+  <title>SYNTRA: Self-improving data synthesis enables scalable adaptation of embedding models</title>
   <style>
 
     @font-face { font-family: Inter; src: url("assets/InterVariable.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
@@ -109,7 +194,7 @@
     </section>
 
     <section id="abstract" class="abstract">
-      <div class="wrap"><h2>Abstract</h2><div class="prose"><p>AI agents require specialised retrieval across domains and tasks, but adapting embedding models is constrained by costly manual training-data design. Here we introduce SYNTRA, a self-improving agentic framework that turns a few retrieval examples into reusable synthesis instructions. Given an unlabelled corpus and a few relevant query–document pairs, SYNTRA infers implicit information needs and relevance criteria, then uses feedback on trial outputs to refine instructions for query generation and relevance assessment. Experiments across 24 datasets spanning 15 domains demonstrate that the same synthesis workflow produces effective training data, benefiting even strong embedding models with and without existing labelled training sets. Self-improvement strengthens this supervision on all six evaluated tasks, yielding better retrieval than human calibration on four. The training value persists at larger scales: on MS MARCO, retrieval gains continue across a 32-fold range of synthetic training-data sizes. SYNTRA thus enables scalable embedding-model adaptation with minimal human intervention.</p></div></div>
+      <div class="wrap"><h2>Abstract</h2><div class="prose"><p>AI agents require specialised retrieval across domains and tasks, but adapting embedding models is constrained by costly manual training-data design. Here we introduce SYNTRA, a self-improving agentic framework that turns a few retrieval examples into reusable synthesis instructions. Given an unlabelled corpus and a few relevant query–document pairs, SYNTRA infers implicit information needs and relevance criteria, then uses feedback on trial outputs to refine instructions for query generation and relevance assessment. Experiments across 24 datasets spanning 15 domains demonstrate that the same synthesis workflow produces effective training data, benefiting even strong embedding models with and without existing labelled training sets. Self-improvement strengthens this supervision on all six evaluated tasks, yielding better retrieval than human calibration on four. The training value persists at larger scales: on MS MARCO, retrieval gains continue across a 32-fold range of synthetic training-data sizes. SYNTRA thus enables scalable embedding-model adaptation with minimal human intervention.</p><p class="notes"><strong>Keywords:</strong> data synthesis, synthetic training data, embedding models, embedding model fine-tuning, self-improvement, LLM agents, information retrieval, domain adaptation</p></div></div>
     </section>
 
     <section id="framework">
