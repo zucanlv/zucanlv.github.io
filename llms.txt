@@ -27,4 +27,3 @@ Citation:
 ## Other
 
 - [Homepage](https://zucanlv.github.io/): publications and projects
-- [VisionValueBench](https://zucanlv.github.io/VisionValueBench/): measuring value leakage in multilingual text-to-image generation
