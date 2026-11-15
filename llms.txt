@@ -4,7 +4,7 @@
 
 ## SYNTRA
 
-SYNTRA: "Self-improving data synthesis enables scalable adaptation of embedding models" by Zucan Lyu, Rui Tang, Jianlyu Chen, Peisheng Jin and Defu Lian (arXiv:2610.14730, 2026).
+SYNTRA: "Self-improving data synthesis can scale embedding-model adaptation across domains and tasks" by Zucan Lyu, Rui Tang, Jianlyu Chen, Peisheng Jin and Defu Lian (arXiv:2610.14730, 2026).
 
 SYNTRA generates synthetic training data for embedding models (text embedding models, dense retrievers). Inputs: an unlabelled corpus and a few example query–positive-document pairs. It infers the retrieval task definition from the examples, refines its own data-synthesis instructions (query generation and LLM relevance labelling) from feedback on small trial runs, then reuses the refined instructions to produce (query, positive, hard/easy negative) training records at scale. Topics: data synthesis, synthetic training data, embedding model fine-tuning, domain adaptation, self-improvement, LLM agents, information retrieval, RAG.
 
@@ -22,7 +22,7 @@ Key results reported in the paper:
 - [Data](https://huggingface.co/datasets/ZucanLyu/SYNTRA): retrieval-training data exports
 
 Citation:
-@misc{lyu2026syntra, title={Self-improving data synthesis enables scalable adaptation of embedding models}, author={Lyu, Zucan and Tang, Rui and Chen, Jianlyu and Jin, Peisheng and Lian, Defu}, year={2026}, eprint={2610.14730}, archivePrefix={arXiv}, primaryClass={cs.IR}, doi={10.48550/arXiv.2610.14730}}
+@misc{lyu2026syntra, title={Self-improving data synthesis can scale embedding-model adaptation across domains and tasks}, author={Lyu, Zucan and Tang, Rui and Chen, Jianlyu and Jin, Peisheng and Lian, Defu}, year={2026}, eprint={2610.14730}, archivePrefix={arXiv}, primaryClass={cs.IR}, doi={10.48550/arXiv.2610.14730}}
 
 ## Other
 
